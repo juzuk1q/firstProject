@@ -1,0 +1,50 @@
+### 1. Регистрация обычного пользователя
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "securepassword",
+  "role": "user"
+}
+
+### 2. Регистрация администратора
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "adminpassword",
+  "role": "admin"
+}
+
+### 3. Логин пользователя (вернет JWT токен)
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "securepassword"
+}
+
+### 4. Доступ к защищенному ресурсу (подставьте полученный JWT)
+GET http://localhost:3000/api/protected
+Authorization: Bearer <your_jwt_token>
+
+### 5. Получение профиля текущего пользователя
+GET http://localhost:3000/api/protected/profile
+Authorization: Bearer <your_jwt_token>
+
+### 6. Доступ к админ-панели (только для role = admin)
+GET http://localhost:3000/api/protected/admin
+Authorization: Bearer <admin_jwt_token>
+
+### 7. Список всех пользователей (только для role = admin)
+GET http://localhost:3000/api/protected/users
+Authorization: Bearer <admin_jwt_token>
+
+### curl примеры:
+# curl -X POST http://localhost:3000/api/auth/register -H "Content-Type: application/json" -d "{\"email\":\"test@example.com\",\"password\":\"securepassword\",\"role\":\"user\"}"
+# curl -X POST http://localhost:3000/api/auth/login -H "Content-Type: application/json" -d "{\"email\":\"test@example.com\",\"password\":\"securepassword\"}"
+# curl -X GET http://localhost:3000/api/protected -H "Authorization: Bearer <your_jwt_token>"
+# curl -X GET http://localhost:3000/api/protected/admin -H "Authorization: Bearer <admin_jwt_token>"
