@@ -1,0 +1,60 @@
+### 1. Получить все книги с пагинацией (страница 1, лимит 2)
+GET http://localhost:3000/api/books?page=1&limit=2
+
+### 2. Фильтрация книг по автору и поиску
+GET http://localhost:3000/api/books?author_id=1&search=Чист
+
+### 3. Получить книгу по ID
+GET http://localhost:3000/api/books/1
+
+### 4. Создать новую книгу
+POST http://localhost:3000/api/books
+Content-Type: application/json
+
+{
+  "title": "Идеальный программист",
+  "author_id": 1,
+  "category_id": 1,
+  "isbn": "978-5-4461-1010-0",
+  "year": 2011
+}
+
+### 5. Обновить книгу
+PUT http://localhost:3000/api/books/1
+Content-Type: application/json
+
+{
+  "title": "Чистый код (обновленное издание)",
+  "author_id": 1,
+  "category_id": 1,
+  "isbn": "978-5-4461-0960-9",
+  "year": 2020
+}
+
+### 6. Удалить книгу
+DELETE http://localhost:3000/api/books/5
+
+### 7. Получить всех авторов с пагинацией
+GET http://localhost:3000/api/authors?page=1&limit=10
+
+### 8. Получить автора и все его книги
+GET http://localhost:3000/api/authors/1/books
+
+### 9. Создать нового автора
+POST http://localhost:3000/api/authors
+Content-Type: application/json
+
+{
+  "name": "Эрик Эванс",
+  "bio": "Автор концепции предметно-ориентированного проектирования (DDD)."
+}
+
+### 10. Получить все категории
+GET http://localhost:3000/api/categories
+
+### curl примеры:
+# curl -X GET "http://localhost:3000/api/books?page=1&limit=2"
+# curl -X GET "http://localhost:3000/api/authors/1/books"
+# curl -X POST http://localhost:3000/api/books -H "Content-Type: application/json" -d "{\"title\":\"Идеальный программист\",\"author_id\":1,\"category_id\":1,\"isbn\":\"978-5-4461-1010-0\",\"year\":2011}"
+# curl -X PUT http://localhost:3000/api/books/1 -H "Content-Type: application/json" -d "{\"title\":\"Чистый код (2-е изд.)\",\"author_id\":1,\"category_id\":1,\"isbn\":\"978-5-4461-0960-9\",\"year\":2020}"
+# curl -X DELETE http://localhost:3000/api/books/5
